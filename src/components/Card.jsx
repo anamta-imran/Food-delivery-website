@@ -1,64 +1,61 @@
-import React from "react";
-import food from "../data/Food.js";
-console.log("🚀 ~ food:", food)
-const Card = (props) => {
-  const {food} = props;
-  return (
-    <div className="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-[#F8D7DA]">
+import { useCart } from "../context/CartContext";
 
-      {/* Image */}
-      <div className="relative">
+const Card = ({ food }) => {
+  const { addItem } = useCart();
+
+  if (!food) return null;
+
+  return (
+    <article className="group flex flex-col bg-surface border border-line rounded-2xl overflow-hidden shadow-[0_8px_30px_-18px_rgba(20,17,15,0.35)] hover:shadow-[0_18px_40px_-16px_rgba(20,17,15,0.4)] hover:-translate-y-1.5 transition-all duration-500">
+      <div className="relative overflow-hidden aspect-[4/3]">
         <img
           src={food.image}
           alt={food.name}
-          className="w-full h-56 object-cover"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          loading="lazy"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent opacity-80" />
 
-        {/* Favorite */}
-        <button className="absolute top-4 right-4 bg-white p-2 rounded-full shadow">
-          ❤️
-        </button>
-
-        {/* Category */}
-        <span className="absolute bottom-4 left-4 bg-[#A8C3A0] text-white text-xs px-3 py-1 rounded-full">
-          {food?.category ?? "Category name"}
+        <span className="absolute top-3 left-3 bg-cream/95 text-ink text-[11px] font-semibold tracking-wide uppercase px-2.5 py-1 rounded-md">
+          {food.category}
         </span>
+
+        {food.rating ? (
+          <span className="absolute top-3 right-3 bg-ink/80 text-cream text-xs font-medium px-2.5 py-1 rounded-md backdrop-blur-sm">
+            ★ {food.rating}
+          </span>
+        ) : null}
       </div>
 
-      {/* Content */}
-      <div className="p-5">
+      <div className="p-5 flex flex-col flex-1">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="font-display text-2xl text-ink leading-tight">
+            {food.name}
+          </h3>
+          <p className="text-chili font-semibold text-lg shrink-0">
+            ${food.price}
+          </p>
+        </div>
 
-        {/* Name */}
-        <h2 className="text-2xl font-bold text-[#4A3B35]">
-          {food?.name}
-        </h2>
-
-        {/* Description */}
-        <p className="text-[#7B6D67] text-sm mt-2 leading-6">
-          {food?.description}
+        <p className="text-muted text-sm mt-2 leading-relaxed line-clamp-2 flex-1">
+          {food.description}
         </p>
 
-        {/* Rating + Delivery */}
-        <div className="flex justify-between mt-4 text-sm text-gray-500">
-          <span>⭐ 4.8</span>
-          <span>🕒 20-25 min</span>
-        </div>
+        <div className="mt-4 flex items-center justify-between gap-3 pt-4 border-t border-line">
+          <span className="text-xs text-muted tracking-wide">
+            {food.deliveryTime ?? "20-25 min"}
+          </span>
 
-        {/* Price + Button */}
-        <div className="flex justify-between items-center mt-6">
-
-          <h3 className="text-2xl font-bold text-[#FF8A65]">
-            ${food?.price}
-          </h3>
-
-          <button className="bg-[#FFBFA3] hover:bg-[#FFA07A] text-white px-5 py-2 rounded-full transition">
-            Add 🛒
+          <button
+            type="button"
+            onClick={() => addItem(food)}
+            className="inline-flex items-center gap-2 bg-chili text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-chili-dark active:scale-[0.98] transition"
+          >
+            Add to Cart
           </button>
-
         </div>
-
       </div>
-    </div>
+    </article>
   );
 };
 

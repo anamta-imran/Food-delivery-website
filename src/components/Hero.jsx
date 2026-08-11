@@ -1,74 +1,49 @@
-import React from 'react'
+import { PrimaryButton } from "./ui";
 
 const Hero = () => {
   return (
-    <>
- 
-    <section className="bg-[#FFF8F0] pt-28 pb-16">
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 items-center gap-12">
+    <section className="relative min-h-[calc(100svh-104px)] flex items-end overflow-hidden">
+      {/* Full-bleed food photography */}
+      <div className="absolute inset-0">
+        <img
+          src="/steak.jpg"
+          alt="Signature dish from Biya's Kitchen"
+          className="w-full h-full object-cover scale-105 animate-fade-in"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/78 to-ink/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/40" />
+        <div className="absolute inset-0 bg-noise opacity-30" />
+      </div>
 
-        {/* Left Side */}
-        <div>
-          <span className="inline-block bg-[#F8D7DA] text-[#4A3B35] px-4 py-2 rounded-full font-medium">
-            🍔 Fast Delivery in Your City
-          </span>
-
-          <h1 className="text-5xl lg:text-6xl font-bold text-[#4A3B35] mt-6 leading-tight">
-            Delicious Food
-            <br />
-            Delivered To
-            <span className="text-[#FF9E80]"> Your Door</span>
-          </h1>
-
-          <p className="text-[#7B6D67] text-lg mt-6 leading-8">
-            Enjoy freshly prepared meals from your favorite restaurants.
-            Fast delivery, amazing taste, and unforgettable moments—all in
-            one place.
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 md:px-8 pb-16 md:pb-20 pt-20">
+        <div className="max-w-2xl">
+          <p className="animate-fade-up text-gold text-xs md:text-sm tracking-[0.28em] uppercase font-medium mb-5">
+            Biya&apos;s Kitchen
           </p>
 
-          <div className="flex gap-4 mt-8">
-            <button className="bg-[#FFBFA3] hover:bg-[#FFA07A] text-white px-7 py-3 rounded-full font-semibold transition">
+          <h1 className="animate-fade-up delay-1 font-display text-5xl sm:text-6xl lg:text-7xl text-cream leading-[1.05] text-balance">
+            Flavors worth
+            <span className="italic text-gold"> coming home to</span>
+          </h1>
+
+          <p className="animate-fade-up delay-2 mt-6 text-cream/75 text-base md:text-lg leading-relaxed max-w-lg">
+            Freshly prepared meals from a kitchen that cares — bold taste,
+            careful ingredients, and delivery that arrives while it&apos;s still
+            perfect.
+          </p>
+
+          <div className="animate-fade-up delay-3 flex flex-wrap gap-3 mt-9">
+            <PrimaryButton to="/menu" className="rounded-xl">
               Order Now
-            </button>
-
-            <button className="border-2 border-[#A8C3A0] text-[#4A3B35] hover:bg-[#A8C3A0] hover:text-white px-7 py-3 rounded-full font-semibold transition">
-              View Menu
-            </button>
-          </div>
-
-          {/* Stats */}
-          <div className="flex gap-10 mt-10">
-            <div>
-              <h2 className="text-3xl font-bold text-[#4A3B35]">500+</h2>
-              <p className="text-[#7B6D67]">Food Items</p>
-            </div>
-
-            <div>
-              <h2 className="text-3xl font-bold text-[#4A3B35]">30k+</h2>
-              <p className="text-[#7B6D67]">Happy Customers</p>
-            </div>
-
-            <div>
-              <h2 className="text-3xl font-bold text-[#4A3B35]">25 min</h2>
-              <p className="text-[#7B6D67]">Fast Delivery</p>
-            </div>
+            </PrimaryButton>
+            <PrimaryButton to="/menu" variant="secondary" className="rounded-xl">
+              Explore Menu
+            </PrimaryButton>
           </div>
         </div>
-
-        {/* Right Side */}
-        <div className="flex justify-center">
-          <img
-            src="./logo.png"
-            alt="Food"
-            className="w-550px drop-shadow-2xl hover:scale-105 transition duration-500"
-          />
-        </div>
-
       </div>
     </section>
+  );
+};
 
-    </>
-  )
-}
-
-export default Hero
+export default Hero;
